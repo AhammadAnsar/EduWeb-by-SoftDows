@@ -1,0 +1,13 @@
+# Cloudflare Pages Security Headers for SoftDows EduWeb
+
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: SAMEORIGIN
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
+  Content-Security-Policy: default-src 'self' https: data: blob: 'unsafe-inline' 'unsafe-eval'; img-src 'self' https: data: blob: https://images.unsplash.com https://placehold.co; font-src 'self' https: data: https://fonts.gstatic.com; style-src 'self' https: 'unsafe-inline' https://fonts.googleapis.com; connect-src 'self' https: wss:;
+
+# Cache static hashed assets aggressively
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable

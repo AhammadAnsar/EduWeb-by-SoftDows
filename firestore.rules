@@ -1,0 +1,139 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Helper functions for auth, roles & strict multi-tenant isolation
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() > 0 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function getUserDoc() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data;
+    }
+
+    function hasUserDoc() {
+      return exists(/databases/$(database)/documents/users/$(request.auth.uid));
+    }
+
+    function getUserInstitution() {
+      return request.auth.token.institutionId != null ? request.auth.token.institutionId :
+             (request.auth.token.tenantId != null ? request.auth.token.tenantId :
+             (hasUserDoc() ? (getUserDoc().institutionId != null ? getUserDoc().institutionId : getUserDoc().tenantId) : ''));
+    }
+
+    function getUserRole() {
+      return request.auth.token.role != null ? request.auth.token.role :
+             (hasUserDoc() ? getUserDoc().role : '');
+    }
+
+    function isSuperAdmin() {
+      return isSignedIn() && 
+        ((request.auth.token.role == 'super_admin') || 
+         (hasUserDoc() && getUserDoc().role == 'super_admin') ||
+         (request.auth.token.email == 'ansarahammad369@gmail.com' && request.auth.token.email_verified == true));
+    }
+
+    function isTenantUser(tenantId) {
+      return isSignedIn() && (getUserInstitution() == tenantId || isSuperAdmin());
+    }
+
+    function hasRole(tenantId, allowedRoles) {
+      return isTenantUser(tenantId) && (getUserRole() in allowedRoles || isSuperAdmin());
+    }
+
+    // User profile documents (users/{userId}) - strictly isolated to owner and super_admin
+    match /users/{userId} {
+      allow read: if isSignedIn() && (request.auth.uid == userId || isSuperAdmin());
+      allow write: if isSignedIn() && (request.auth.uid == userId || isSuperAdmin());
+    }
+
+    // Global audit logs (audit_logs/{logId}) - immutable and verified
+    match /audit_logs/{logId} {
+      allow read: if isSignedIn() && isSuperAdmin();
+      allow create: if isSignedIn();
+      allow update, delete: if false; // Immutable audit log
+    }
+
+    // Multi-tenant Institution scope (/institutions/{tenantId})
+    match /institutions/{tenantId} {
+      allow read: if isValidId(tenantId);
+
+      match /settings/{docId} {
+        allow read: if isValidId(tenantId);
+        allow write: if hasRole(tenantId, ['admin', 'institution_admin', 'super_admin']);
+      }
+
+      match /homepage/{docId} {
+        allow read: if isValidId(tenantId);
+        allow write: if hasRole(tenantId, ['admin', 'institution_admin', 'editor', 'super_admin']);
+      }
+
+      match /pages/{pageId} {
+        allow read: if isValidId(tenantId) && (resource.data.status == 'published' || hasRole(tenantId, ['admin', 'institution_admin', 'editor', 'publisher']));
+        allow write: if hasRole(tenantId, ['admin', 'institution_admin', 'editor', 'super_admin']);
+      }
+
+      match /notices/{noticeId} {
+        allow read: if isValidId(tenantId) && (resource.data.status == 'published' || hasRole(tenantId, ['admin', 'institution_admin', 'editor', 'publisher']));
+        allow create, update: if hasRole(tenantId, ['admin', 'institution_admin', 'editor', 'publisher']);
+        allow delete: if hasRole(tenantId, ['admin', 'institution_admin', 'super_admin']);
+      }
+
+      match /teachers/{teacherId} {
+        allow read: if isValidId(tenantId);
+        allow write: if hasRole(tenantId, ['admin', 'institution_admin', 'editor', 'super_admin']);
+      }
+
+      match /staff/{staffId} {
+        allow read: if isValidId(tenantId);
+        allow write: if hasRole(tenantId, ['admin', 'institution_admin', 'editor', 'super_admin']);
+      }
+
+      match /galleryAlbums/{albumId} {
+        allow read: if isValidId(tenantId);
+        allow write: if hasRole(tenantId, ['admin', 'institution_admin', 'editor', 'super_admin']);
+      }
+
+      match /downloads/{downloadId} {
+        allow read: if isValidId(tenantId) && (resource.data.status == 'published' || hasRole(tenantId, ['admin', 'institution_admin', 'editor', 'publisher']));
+        allow write: if hasRole(tenantId, ['admin', 'institution_admin', 'editor', 'publisher', 'super_admin']);
+      }
+
+      match /events/{eventId} {
+        allow read: if isValidId(tenantId);
+        allow write: if hasRole(tenantId, ['admin', 'institution_admin', 'editor', 'super_admin']);
+      }
+
+      match /menus/{menuId} {
+        allow read: if isValidId(tenantId);
+        allow write: if hasRole(tenantId, ['admin', 'institution_admin', 'editor', 'super_admin']);
+      }
+
+      match /importantLinks/{linkId} {
+        allow read: if isValidId(tenantId);
+        allow write: if hasRole(tenantId, ['admin', 'institution_admin', 'editor', 'super_admin']);
+      }
+
+      match /media/{mediaId} {
+        allow read: if isValidId(tenantId);
+        allow create, update: if hasRole(tenantId, ['admin', 'institution_admin', 'editor', 'publisher']);
+        allow delete: if hasRole(tenantId, ['admin', 'institution_admin', 'super_admin']);
+      }
+
+      match /auditLogs/{logId} {
+        allow read: if hasRole(tenantId, ['admin', 'institution_admin', 'super_admin']);
+        allow create: if isTenantUser(tenantId);
+        allow update, delete: if false; // Immutable audit log
+      }
+    }
+  }
+}

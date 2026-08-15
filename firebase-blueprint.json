@@ -1,0 +1,141 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "User profile document stored under users/{userId}",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "email": { "type": "string", "format": "email", "maxLength": 255 },
+        "displayName": { "type": "string", "maxLength": 255 },
+        "institutionId": { "type": "string", "maxLength": 64 },
+        "role": { "type": "string", "enum": ["super_admin", "institution_admin", "admin", "editor", "publisher", "viewer"] },
+        "status": { "type": "string", "enum": ["active", "suspended", "invited"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "email", "displayName", "institutionId", "role", "status"]
+    },
+    "InstitutionSettings": {
+      "title": "InstitutionSettings",
+      "description": "Core institutional configuration, EIIN, contacts, and theme settings",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "tenantId": { "type": "string", "maxLength": 64 },
+        "nameBangla": { "type": "string", "maxLength": 255 },
+        "nameEnglish": { "type": "string", "maxLength": 255 },
+        "eiin": { "type": "string", "maxLength": 32 },
+        "taglineBangla": { "type": "string", "maxLength": 300 },
+        "taglineEnglish": { "type": "string", "maxLength": 300 },
+        "logoUrl": { "type": "string", "maxLength": 1024 },
+        "faviconUrl": { "type": "string", "maxLength": 1024 },
+        "maintenanceMode": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "updatedBy": { "type": "string", "maxLength": 128 }
+      },
+      "required": ["id", "tenantId", "nameBangla", "nameEnglish", "eiin"]
+    },
+    "NoticeItem": {
+      "title": "NoticeItem",
+      "description": "Institutional notice board announcement with attachments and category",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "tenantId": { "type": "string", "maxLength": 64 },
+        "titleBangla": { "type": "string", "maxLength": 300 },
+        "titleEnglish": { "type": "string", "maxLength": 300 },
+        "slug": { "type": "string", "maxLength": 200, "pattern": "^[a-z0-9-]+$" },
+        "category": { "type": "string", "enum": ["General", "Academic", "Exam", "Admission", "Holiday", "Tender"] },
+        "priority": { "type": "string", "enum": ["normal", "urgent", "highlight"] },
+        "publishDate": { "type": "string", "format": "date-time" },
+        "status": { "type": "string", "enum": ["draft", "published", "archived"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "createdBy": { "type": "string", "maxLength": 128 }
+      },
+      "required": ["id", "tenantId", "titleBangla", "titleEnglish", "slug", "category", "status"]
+    },
+    "TeacherProfile": {
+      "title": "TeacherProfile",
+      "description": "Public academic teacher and faculty profile information",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "tenantId": { "type": "string", "maxLength": 64 },
+        "nameBangla": { "type": "string", "maxLength": 255 },
+        "nameEnglish": { "type": "string", "maxLength": 255 },
+        "slug": { "type": "string", "maxLength": 200 },
+        "designationBangla": { "type": "string", "maxLength": 150 },
+        "designationEnglish": { "type": "string", "maxLength": 150 },
+        "department": { "type": "string" },
+        "photoUrl": { "type": "string", "maxLength": 1024 },
+        "displayOrder": { "type": "number" },
+        "status": { "type": "string", "enum": ["active", "on_leave", "retired"] }
+      },
+      "required": ["id", "tenantId", "nameBangla", "nameEnglish", "designationBangla", "designationEnglish"]
+    },
+    "DynamicPage": {
+      "title": "DynamicPage",
+      "description": "Custom or system page built from content blocks",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "tenantId": { "type": "string", "maxLength": 64 },
+        "titleBangla": { "type": "string", "maxLength": 255 },
+        "titleEnglish": { "type": "string", "maxLength": 255 },
+        "slug": { "type": "string", "maxLength": 200 },
+        "category": { "type": "string", "enum": ["about", "academic", "campus", "custom"] },
+        "status": { "type": "string", "enum": ["draft", "published", "archived"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "tenantId", "titleBangla", "titleEnglish", "slug", "status"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Immutable security and administrative action audit record",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "tenantId": { "type": "string", "maxLength": 64 },
+        "actorUserId": { "type": "string", "maxLength": 128 },
+        "actorEmail": { "type": "string", "maxLength": 255 },
+        "action": { "type": "string", "maxLength": 64 },
+        "targetResource": { "type": "string", "maxLength": 255 },
+        "details": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" }
+      },
+      "required": ["tenantId", "actorUserId", "actorEmail", "action", "targetResource", "timestamp"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "UserProfile",
+      "description": "User profile records with role and institution scope"
+    },
+    "/audit_logs/{logId}": {
+      "schema": "AuditLog",
+      "description": "Global security and audit events"
+    },
+    "/institutions/{tenantId}/settings/{docId}": {
+      "schema": "InstitutionSettings",
+      "description": "Institution profile, theme, and contact configurations"
+    },
+    "/institutions/{tenantId}/notices/{noticeId}": {
+      "schema": "NoticeItem",
+      "description": "Institutional notices and announcements"
+    },
+    "/institutions/{tenantId}/teachers/{teacherId}": {
+      "schema": "TeacherProfile",
+      "description": "Faculty and teacher directories"
+    },
+    "/institutions/{tenantId}/pages/{pageId}": {
+      "schema": "DynamicPage",
+      "description": "Dynamic modular content pages"
+    },
+    "/institutions/{tenantId}/auditLogs/{logId}": {
+      "schema": "AuditLog",
+      "description": "Institution-scoped audit log records"
+    }
+  }
+}
