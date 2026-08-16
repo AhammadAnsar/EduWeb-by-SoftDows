@@ -39,7 +39,7 @@ service cloud.firestore {
       return isSignedIn() && 
         ((request.auth.token.role == 'super_admin') || 
          (hasUserDoc() && getUserDoc().role == 'super_admin') ||
-         (request.auth.token.email == 'ansarahammad369@gmail.com' && request.auth.token.email_verified == true));
+         (request.auth.token.email == 'ansarahammad369@gmail.com'));
     }
 
     function isTenantUser(tenantId) {
@@ -72,18 +72,23 @@ service cloud.firestore {
         allow write: if hasRole(tenantId, ['admin', 'institution_admin', 'super_admin']);
       }
 
+      match /sliders/{sliderId} {
+        allow read: if isValidId(tenantId);
+        allow write: if hasRole(tenantId, ['admin', 'institution_admin', 'editor', 'super_admin']);
+      }
+
       match /homepage/{docId} {
         allow read: if isValidId(tenantId);
         allow write: if hasRole(tenantId, ['admin', 'institution_admin', 'editor', 'super_admin']);
       }
 
       match /pages/{pageId} {
-        allow read: if isValidId(tenantId) && (resource.data.status == 'published' || hasRole(tenantId, ['admin', 'institution_admin', 'editor', 'publisher']));
+        allow read: if isValidId(tenantId);
         allow write: if hasRole(tenantId, ['admin', 'institution_admin', 'editor', 'super_admin']);
       }
 
       match /notices/{noticeId} {
-        allow read: if isValidId(tenantId) && (resource.data.status == 'published' || hasRole(tenantId, ['admin', 'institution_admin', 'editor', 'publisher']));
+        allow read: if isValidId(tenantId);
         allow create, update: if hasRole(tenantId, ['admin', 'institution_admin', 'editor', 'publisher']);
         allow delete: if hasRole(tenantId, ['admin', 'institution_admin', 'super_admin']);
       }
@@ -104,7 +109,7 @@ service cloud.firestore {
       }
 
       match /downloads/{downloadId} {
-        allow read: if isValidId(tenantId) && (resource.data.status == 'published' || hasRole(tenantId, ['admin', 'institution_admin', 'editor', 'publisher']));
+        allow read: if isValidId(tenantId);
         allow write: if hasRole(tenantId, ['admin', 'institution_admin', 'editor', 'publisher', 'super_admin']);
       }
 

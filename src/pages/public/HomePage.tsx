@@ -18,9 +18,11 @@ import { useLanguage } from '@/src/context/LanguageContext';
 import { RouterLink } from '@/src/lib/router/Router';
 import { SEOHead } from '@/src/components/shared/SEOHead';
 import { InstitutionService } from '@/src/lib/services/institutionService';
+import { SliderService } from '@/src/lib/services/sliderService';
+import { HeroSlider } from '@/src/components/public/HeroSlider';
 import { DEFAULT_HOMEPAGE_LAYOUT } from '@/src/lib/services/defaultData';
 import { formatLocalizedNumber } from '@/src/lib/utils/formatters';
-import { HomepageSectionConfig, HomepageLayout, ImportantLink } from '@/src/types';
+import { HomepageSectionConfig, HomepageLayout, ImportantLink, HeroSlide } from '@/src/types';
 import {
   School,
   Sparkles,
@@ -46,18 +48,21 @@ export const HomePage: React.FC = () => {
   const { language, t, localize } = useLanguage();
 
   const [links, setLinks] = useState<ImportantLink[]>([]);
+  const [slides, setSlides] = useState<HeroSlide[]>([]);
 
   useEffect(() => {
     let isMounted = true;
-    InstitutionService.getImportantLinks()
-      .then((fetchedLinks) => {
-        if (isMounted) {
-          setLinks(fetchedLinks || []);
-        }
-      })
-      .catch((err) => {
-        console.warn('Failed to load important links:', err);
-      });
+    Promise.all([
+      InstitutionService.getImportantLinks(),
+      SliderService.getSliders()
+    ]).then(([fetchedLinks, fetchedSlides]) => {
+      if (isMounted) {
+        setLinks(fetchedLinks || []);
+        setSlides(fetchedSlides || []);
+      }
+    }).catch((err) => {
+      console.warn('Failed to load homepage data:', err);
+    });
 
     return () => {
       isMounted = false;
@@ -630,6 +635,9 @@ export const HomePage: React.FC = () => {
     switch (sec.sectionType) {
       case 'hero':
       case 'hero_slider':
+        if (slides && slides.length > 0) {
+          return <HeroSlider key={sec.id} slides={slides} />;
+        }
         return renderHeroSection(sec);
       case 'about':
       case 'about_brief':
