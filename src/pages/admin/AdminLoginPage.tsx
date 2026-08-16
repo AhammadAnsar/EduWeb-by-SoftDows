@@ -12,7 +12,7 @@ import { Shield, Lock, Mail, ArrowRight, ArrowLeft, Loader2, AlertCircle } from 
 import { validateEmail } from '@/src/lib/validation/validators';
 
 export const AdminLoginPage: React.FC = () => {
-  const { login, loginAs } = useAuth();
+  const { login } = useAuth();
   const { language, localize } = useLanguage();
   const { institution } = useInstitution();
   const { navigate } = useRouter();
@@ -50,19 +50,6 @@ export const AdminLoginPage: React.FC = () => {
     }
   };
 
-  const handleQuickRole = async (targetRole: UserRole) => {
-    setSelectedRole(targetRole);
-    setErrorMessage(null);
-    setIsSubmitting(true);
-    try {
-      await loginAs(targetRole, email);
-      navigate('/admin/dashboard');
-    } catch (err: any) {
-      setErrorMessage(err.message || 'Login failed.');
-    } finally {
-      setIsSubmitting(false);
-    }
-  };
 
   return (
     <div className="min-h-screen bg-slate-950 flex flex-col justify-center items-center p-4 relative antialiased">
@@ -134,62 +121,23 @@ export const AdminLoginPage: React.FC = () => {
               </div>
             </div>
 
-            {/* Quick RBAC Role Selection for testing */}
-            <div className="space-y-1.5 pt-2">
-              <label className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">
-                {language === 'bn' ? 'অ্যাক্সেস রোল নির্বাচন করুন (RBAC Quick-Switch)' : 'Access Role Preset (RBAC):'}
-              </label>
-              <div className="grid grid-cols-2 gap-2">
-                {[
-                  { r: 'institution_admin', label: 'Institution Admin' },
-                  { r: 'super_admin', label: 'Super Admin' },
-                  { r: 'editor', label: 'Editor' },
-                  { r: 'publisher', label: 'Publisher' },
-                ].map((item) => (
-                  <button
-                    key={item.r}
-                    type="button"
-                    onClick={() => handleQuickRole(item.r as UserRole)}
-                    disabled={isSubmitting}
-                    className={`px-3 py-2 rounded-xl text-xs font-semibold border text-left transition-all cursor-pointer ${
-                      selectedRole === item.r
-                        ? 'bg-emerald-600/20 border-emerald-500 text-emerald-300'
-                        : 'bg-slate-950/60 border-slate-800 text-slate-400 hover:border-slate-700'
-                    }`}
-                  >
-                    {item.label}
-                  </button>
-                ))}
-              </div>
-            </div>
-
             <button
               type="submit"
               disabled={isSubmitting}
-              className="w-full mt-4 bg-emerald-600 hover:bg-emerald-500 disabled:opacity-50 text-white font-bold py-2.5 rounded-xl transition-colors shadow-lg hover:shadow-emerald-600/20 flex items-center justify-center gap-2 text-xs sm:text-sm cursor-pointer"
+              className="w-full flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white font-semibold py-2.5 rounded-xl transition-all disabled:opacity-50 disabled:cursor-not-allowed mt-2"
             >
               {isSubmitting ? (
-                <>
-                  <Loader2 className="w-4 h-4 animate-spin" />
-                  <span>{language === 'bn' ? 'যাচাই করা হচ্ছে...' : 'Verifying...'}</span>
-                </>
+                <Loader2 className="w-5 h-5 animate-spin" />
               ) : (
                 <>
-                  <span>{language === 'bn' ? 'কন্ট্রোল প্যানেলে প্রবেশ করুন' : 'Sign in to Dashboard'}</span>
+                  {language === 'bn' ? 'লগইন করুন' : 'Sign In'}
                   <ArrowRight className="w-4 h-4" />
                 </>
               )}
             </button>
           </form>
-
-          <div className="text-center pt-2 border-t border-slate-800/80">
-            <p className="text-[11px] text-slate-500">
-              SoftDows EduWeb Enterprise • Secure Tenant Access
-            </p>
-          </div>
         </div>
       </div>
     </div>
   );
 };
-
