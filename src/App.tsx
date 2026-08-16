@@ -49,6 +49,7 @@ import { DownloadManagementPage } from '@/src/pages/admin/DownloadManagementPage
 import { ImportantLinksPage } from '@/src/pages/admin/ImportantLinksPage';
 import { ThemeStylerPage } from '@/src/pages/admin/ThemeStylerPage';
 import { HomepageLayoutPage } from '@/src/pages/admin/HomepageLayoutPage';
+import { SliderManagementPage } from '@/src/pages/admin/SliderManagementPage';
 import { DynamicPagesManagerPage } from '@/src/pages/admin/DynamicPagesManagerPage';
 import { MenuNavigationPage } from '@/src/pages/admin/MenuNavigationPage';
 import { MediaLibraryPage } from '@/src/pages/admin/MediaLibraryPage';
@@ -68,9 +69,17 @@ const AppContent: React.FC = () => {
   // Admin Routes Checking
   const isAdminRoute = currentPath.startsWith('/admin');
 
-  // Only block the entire screen if it's an admin route and auth is still resolving.
-  // Public routes will use cached institution data instantly and resolve auth in the background.
-  if (isAdminRoute && (authLoading || instLoading)) {
+  // Public & Admin Loading Block
+  if (instLoading) {
+    return (
+      <div className="min-h-screen bg-slate-50 flex flex-col items-center justify-center p-6 space-y-4">
+        <div className="w-12 h-12 border-4 border-emerald-500 border-t-transparent rounded-full animate-spin" />
+        <p className="text-sm font-semibold text-slate-500 font-mono">Loading / লোড হচ্ছে...</p>
+      </div>
+    );
+  }
+
+  if (isAdminRoute && authLoading) {
     return (
       <div className="min-h-screen bg-slate-900 flex flex-col items-center justify-center text-white p-6 space-y-4">
         <div className="w-12 h-12 border-4 border-emerald-500 border-t-transparent rounded-full animate-spin" />
@@ -129,6 +138,8 @@ const AppContent: React.FC = () => {
       AdminView = <ImportantLinksPage />;
     } else if (adminPath === '/admin/settings/theme' || adminPath === '/admin/website/theme' || adminPath === '/admin/theme') {
       AdminView = <ThemeStylerPage />;
+    } else if (adminPath === '/admin/homepage/slider') {
+      AdminView = <SliderManagementPage />;
     } else if (adminPath === '/admin/homepage' || adminPath === '/admin/website/homepage') {
       AdminView = <HomepageLayoutPage />;
     } else if (adminPath === '/admin/pages' || adminPath === '/admin/website/pages') {

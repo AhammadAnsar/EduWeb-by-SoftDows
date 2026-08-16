@@ -45,7 +45,7 @@ export const DEFAULT_HEADER_CONFIG: HeaderConfig = {
 export const DEFAULT_INSTITUTION_SETTINGS: InstitutionSettings = {
   id: 'default-config',
   tenantId: 'INST-DEMO',
-  nameBangla: 'নমুনা আদর্শ উচ্চ বিদ্যালয় ও কলেজ',
+  nameBangla: 'School Name',
   nameEnglish: 'Sample Model High School & College',
   eiin: '123456',
   instituteCode: '4501',
@@ -208,7 +208,7 @@ export const DEFAULT_HOMEPAGE_LAYOUT: HomepageLayout = {
       sectionType: 'hero',
       isEnabled: true,
       displayOrder: 1,
-      titleBangla: 'নমুনা আদর্শ উচ্চ বিদ্যালয় ও কলেজ',
+      titleBangla: 'School Name',
       titleEnglish: 'Sample Model High School & College',
       subtitleBangla: 'জ্ঞান, শৃঙ্খলা এবং নৈতিকতার প্রতীক — আধুনিক ও ডিজিটাল শিক্ষা ব্যবস্থা',
       subtitleEnglish: 'A benchmark of knowledge, discipline, and ethics in modern education',
@@ -339,8 +339,8 @@ export const DEFAULT_DYNAMIC_PAGES: DynamicPage[] = [
     isSystemCore: true,
     featuredImageUrl: 'https://images.unsplash.com/photo-1562774053-701939374585?w=1600&auto=format&fit=crop&q=80',
     seo: {
-      metaTitle: 'প্রতিষ্ঠান পরিচিতি | নমুনা আদর্শ উচ্চ বিদ্যালয় ও কলেজ',
-      metaDescription: 'নমুনা আদর্শ উচ্চ বিদ্যালয় ও কলেজের ঐতিহ্য, লক্ষ্য, উদ্দেশ্য এবং শিক্ষাদানের সুবর্ণ ইতিহাস।',
+      metaTitle: 'প্রতিষ্ঠান পরিচিতি | School Name',
+      metaDescription: 'School Nameের ঐতিহ্য, লক্ষ্য, উদ্দেশ্য এবং শিক্ষাদানের সুবর্ণ ইতিহাস।',
       metaKeywords: 'school, college, education, about us, bangladesh, dhaka',
       ogImageUrl: 'https://images.unsplash.com/photo-1562774053-701939374585?w=1200&auto=format&fit=crop&q=80',
     },
@@ -429,7 +429,7 @@ export const DEFAULT_DYNAMIC_PAGES: DynamicPage[] = [
     isSystemCore: true,
     featuredImageUrl: 'https://images.unsplash.com/photo-1509062522246-3755977927d7?w=1600&auto=format&fit=crop&q=80',
     seo: {
-      metaTitle: 'একাডেমিক কার্যক্রম | নমুনা আদর্শ উচ্চ বিদ্যালয় ও কলেজ',
+      metaTitle: 'একাডেমিক কার্যক্রম | School Name',
       metaDescription: 'পাঠ্যক্রম, ক্লাস রুটিন, সিলেবাস এবং পরীক্ষা পদ্ধতির বিস্তারিত তথ্য।',
       metaKeywords: 'academic, curriculum, syllabus, routine, exams, science lab',
       ogImageUrl: 'https://images.unsplash.com/photo-1509062522246-3755977927d7?w=1200&auto=format&fit=crop&q=80',
@@ -502,7 +502,7 @@ export const DEFAULT_DYNAMIC_PAGES: DynamicPage[] = [
     isSystemCore: true,
     featuredImageUrl: 'https://images.unsplash.com/photo-1497366216548-37526070297c?w=1600&auto=format&fit=crop&q=80',
     seo: {
-      metaTitle: 'প্রশাসন ও গভর্নিং বডি | নমুনা আদর্শ উচ্চ বিদ্যালয় ও কলেজ',
+      metaTitle: 'প্রশাসন ও গভর্নিং বডি | School Name',
       metaDescription: 'প্রতিষ্ঠানের পরিচালনা পরিষদ, প্রধান শিক্ষক এবং প্রশাসনিক কর্মকর্তাদের তালিকা।',
       metaKeywords: 'administration, governing body, principal, teachers, staff',
       ogImageUrl: 'https://images.unsplash.com/photo-1497366216548-37526070297c?w=1200&auto=format&fit=crop&q=80',
@@ -565,7 +565,7 @@ export const DEFAULT_DYNAMIC_PAGES: DynamicPage[] = [
     isSystemCore: true,
     featuredImageUrl: 'https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=1600&auto=format&fit=crop&q=80',
     seo: {
-      metaTitle: 'যোগাযোগ | নমুনা আদর্শ উচ্চ বিদ্যালয় ও কলেজ',
+      metaTitle: 'যোগাযোগ | School Name',
       metaDescription: 'অফিসিয়াল ঠিকানা, ফোন নম্বর, ইমেইল এবং ক্যাম্পাস অবস্থানের গুগল ম্যাপ।',
       metaKeywords: 'contact, location, map, phone, address, admissions inquiry',
       ogImageUrl: 'https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=1200&auto=format&fit=crop&q=80',
@@ -621,7 +621,7 @@ export const DEFAULT_DYNAMIC_PAGES: DynamicPage[] = [
     isSystemCore: false,
     featuredImageUrl: 'https://images.unsplash.com/photo-1541829070764-84a7d30dd3f3?w=1600&auto=format&fit=crop&q=80',
     seo: {
-      metaTitle: 'ক্যাম্পাস সুবিধাসমূহ | নমুনা আদর্শ উচ্চ বিদ্যালয় ও কলেজ',
+      metaTitle: 'ক্যাম্পাস সুবিধাসমূহ | School Name',
       metaDescription: 'আমাদের ক্যাম্পাসের আধুনিক সুযোগ-সুবিধা, লাইব্রেরি, ল্যাব ও পরিবেশ।',
       metaKeywords: 'campus, facilities, library, sports, playground',
     },
