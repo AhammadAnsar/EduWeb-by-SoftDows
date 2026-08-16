@@ -3,7 +3,7 @@ import { HeroSlide } from '@/src/types';
 import { SliderService } from '@/src/lib/services/sliderService';
 import { Plus, Edit, Trash2, Copy, ArrowUp, ArrowDown, Eye, X } from 'lucide-react';
 import { useLanguage } from '@/src/context/LanguageContext';
-import { SliderEditorForm } from '@/src/components/admin/SliderEditorForm';
+import { AdminSliderEditorForm } from '@/src/components/admin/AdminSliderEditorForm';
 import { PublicSliderPreview } from '@/src/components/admin/PublicSliderPreview';
 
 export const AdminSliderManagementPage: React.FC = () => {
@@ -104,7 +104,7 @@ export const AdminSliderManagementPage: React.FC = () => {
       {editingSlide ? (
         <div className="grid grid-cols-1 xl:grid-cols-2 gap-6">
           <div className="xl:col-span-1">
-            <SliderEditorForm
+            <AdminSliderEditorForm
               slide={editingSlide}
               onSave={handleSave}
               onCancel={() => setEditingSlide(null)}
