@@ -19,7 +19,7 @@ import { RouterLink } from '@/src/lib/router/Router';
 import { SEOHead } from '@/src/components/shared/SEOHead';
 import { InstitutionService } from '@/src/lib/services/institutionService';
 import { SliderService } from '@/src/lib/services/sliderService';
-import { HeroSlider } from '@/src/components/public/HeroSlider';
+import { MainHeroSlider } from '@/src/components/public/MainHeroSlider';
 import { DEFAULT_HOMEPAGE_LAYOUT } from '@/src/lib/services/defaultData';
 import { formatLocalizedNumber } from '@/src/lib/utils/formatters';
 import { HomepageSectionConfig, HomepageLayout, ImportantLink, HeroSlide } from '@/src/types';
@@ -636,7 +636,7 @@ export const HomePage: React.FC = () => {
       case 'hero':
       case 'hero_slider':
         if (slides && slides.length > 0) {
-          return <HeroSlider key={sec.id} slides={slides} />;
+          return <MainHeroSlider key={sec.id} slides={slides} />;
         }
         return renderHeroSection(sec);
       case 'about':
