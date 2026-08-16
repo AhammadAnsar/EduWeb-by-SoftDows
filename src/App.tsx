@@ -69,6 +69,29 @@ const AppContent: React.FC = () => {
   // Admin Routes Checking
   const isAdminRoute = currentPath.startsWith('/admin');
 
+  // Public & Admin Loading Block
+  if (instLoading) {
+    return (
+      <div className="fixed inset-0 bg-slate-50 flex flex-col items-center justify-center z-[9999]">
+        <div className="relative flex flex-col items-center justify-center">
+          <div className="absolute inset-0 w-24 h-24 bg-emerald-100 rounded-full animate-ping opacity-75 m-auto"></div>
+          <div className="relative w-20 h-20 bg-white rounded-full flex items-center justify-center shadow-xl border border-emerald-100 mb-6">
+            <div className="w-10 h-10 border-4 border-emerald-500 border-t-transparent rounded-full animate-spin"></div>
+          </div>
+          <div className="space-y-2 text-center">
+            <h2 className="text-xl font-bold text-slate-800 tracking-tight">EduWeb Portal</h2>
+            <div className="flex items-center justify-center gap-1.5">
+              <span className="w-2 h-2 bg-emerald-500 rounded-full animate-bounce" style={{ animationDelay: '0ms' }}></span>
+              <span className="w-2 h-2 bg-emerald-500 rounded-full animate-bounce" style={{ animationDelay: '150ms' }}></span>
+              <span className="w-2 h-2 bg-emerald-500 rounded-full animate-bounce" style={{ animationDelay: '300ms' }}></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+
   if (isAdminRoute && authLoading) {
     return (
       <div className="min-h-screen bg-slate-900 flex flex-col items-center justify-center text-white p-6 space-y-4">

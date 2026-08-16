@@ -22,6 +22,7 @@ interface AuthContextType {
   canPublishNotices: boolean;
   canEditContent: boolean;
   login: (email: string, password?: string, roleOverride?: UserRole) => Promise<UserAccount>;
+  loginAs: (targetRole: UserRole, email?: string) => Promise<UserAccount>;
   logout: () => Promise<void>;
   updateProfile: (data: Partial<UserAccount>) => Promise<void>;
 }

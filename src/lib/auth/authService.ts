@@ -85,6 +85,7 @@ export async function logoutUser(currentUser?: UserAccount | null): Promise<void
       user: currentUser,
       action: 'logout',
       resource: 'auth',
+      details: 'User logged out',
     });
   }
   
