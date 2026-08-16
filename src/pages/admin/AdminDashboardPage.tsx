@@ -280,7 +280,11 @@ export const AdminDashboardPage: React.FC = () => {
                       <span className="font-mono">{new Date(log.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</span>
                     </div>
                     <p className="text-slate-800 font-medium truncate">
-                      {typeof log.details === 'string' ? log.details : JSON.stringify(log.details)}
+                      {typeof log.details === 'string' 
+                        ? log.details 
+                        : (log.details && Object.keys(log.details).length > 0)
+                          ? `${Object.keys(log.details).length} field(s) updated`
+                          : 'Details recorded'}
                     </p>
                   </div>
                 ))}

@@ -23,9 +23,30 @@ interface InstitutionContextType {
 const InstitutionContext = createContext<InstitutionContextType | undefined>(undefined);
 
 export const InstitutionProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
-  const [institution, setInstitution] = useState<InstitutionSettings>(DEFAULT_INSTITUTION_SETTINGS);
-  const [menus, setMenus] = useState<MenuItem[]>(DEFAULT_MENU_ITEMS);
-  const [homepageLayout, setHomepageLayout] = useState<HomepageLayout>(DEFAULT_HOMEPAGE_LAYOUT);
+  const [institution, setInstitution] = useState<InstitutionSettings>(() => {
+    try {
+      const cached = localStorage.getItem('eduweb_cached_institution');
+      if (cached) return JSON.parse(cached);
+    } catch {}
+    return DEFAULT_INSTITUTION_SETTINGS;
+  });
+
+  const [menus, setMenus] = useState<MenuItem[]>(() => {
+    try {
+      const cached = localStorage.getItem('eduweb_cached_menus');
+      if (cached) return JSON.parse(cached);
+    } catch {}
+    return DEFAULT_MENU_ITEMS;
+  });
+
+  const [homepageLayout, setHomepageLayout] = useState<HomepageLayout>(() => {
+    try {
+      const cached = localStorage.getItem('eduweb_cached_layout');
+      if (cached) return JSON.parse(cached);
+    } catch {}
+    return DEFAULT_HOMEPAGE_LAYOUT;
+  });
+
   const [isLoading, setIsLoading] = useState<boolean>(true);
 
   const applyThemeVariables = useCallback((settings: InstitutionSettings) => {
@@ -50,6 +71,15 @@ export const InstitutionProvider: React.FC<{ children: ReactNode }> = ({ childre
       setMenus(fetchedMenus);
       setHomepageLayout(fetchedLayout);
       applyThemeVariables(fetchedSettings);
+
+      // Save to cache for instant subsequent loads
+      try {
+        localStorage.setItem('eduweb_cached_institution', JSON.stringify(fetchedSettings));
+        localStorage.setItem('eduweb_cached_menus', JSON.stringify(fetchedMenus));
+        localStorage.setItem('eduweb_cached_layout', JSON.stringify(fetchedLayout));
+      } catch (e) {
+        console.warn('Failed to cache institution data:', e);
+      }
     } catch (error) {
       console.warn('[EduWeb] Failed to fetch remote institution data, running on cache:', error);
     } finally {

@@ -5,6 +5,7 @@
 
 import {
   InstitutionSettings,
+  HeaderConfig,
   MenuItem,
   HomepageLayout,
   NoticeItem,
@@ -14,6 +15,32 @@ import {
   InstitutionEvent,
   DynamicPage,
 } from '@/src/types';
+
+export const DEFAULT_HEADER_CONFIG: HeaderConfig = {
+  showTopBar: true,
+  showDate: true,
+  showSocialLinks: true,
+  showThemeToggle: true,
+  showAdminLink: true,
+  showLanguageToggle: true,
+
+  showEiinBadge: true,
+  showEstdBadge: true,
+  showInstituteCodeBadge: true,
+  showTagline: true,
+  showSearchButton: true,
+  showContactHotline: true,
+
+  showActionButton: true,
+  actionButtonType: 'notices',
+  actionButtonTextBangla: 'নোটিশ বোর্ড',
+  actionButtonTextEnglish: 'Notice Board',
+  actionButtonUrl: '/notices',
+
+  isSticky: true,
+  smartHideOnScrollDown: true,
+  headerVariant: 'standard',
+};
 
 export const DEFAULT_INSTITUTION_SETTINGS: InstitutionSettings = {
   id: 'default-config',
@@ -42,7 +69,11 @@ export const DEFAULT_INSTITUTION_SETTINGS: InstitutionSettings = {
     facebook: 'https://facebook.com',
     youtube: 'https://youtube.com',
     twitter: 'https://twitter.com',
+    linkedin: 'https://linkedin.com',
+    instagram: 'https://instagram.com',
+    whatsapp: 'https://wa.me/8801711000000',
   },
+  headerConfig: DEFAULT_HEADER_CONFIG,
   theme: {
     preset: 'classic-emerald',
     primaryColor: '#047857', // Forest Emerald

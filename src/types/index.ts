@@ -77,6 +77,34 @@ export interface InstitutionSocialLinks {
   youtube?: string;
   twitter?: string;
   linkedin?: string;
+  instagram?: string;
+  whatsapp?: string;
+}
+
+export interface HeaderConfig {
+  showTopBar: boolean;
+  showDate: boolean;
+  showSocialLinks: boolean;
+  showThemeToggle: boolean;
+  showAdminLink: boolean;
+  showLanguageToggle: boolean;
+
+  showEiinBadge: boolean;
+  showEstdBadge: boolean;
+  showInstituteCodeBadge: boolean;
+  showTagline: boolean;
+  showSearchButton: boolean;
+  showContactHotline: boolean;
+
+  showActionButton: boolean;
+  actionButtonType: 'notices' | 'admission' | 'portal' | 'custom';
+  actionButtonTextBangla: string;
+  actionButtonTextEnglish: string;
+  actionButtonUrl: string;
+
+  isSticky: boolean;
+  smartHideOnScrollDown: boolean;
+  headerVariant: 'standard' | 'centered' | 'compact' | 'modern';
 }
 
 export interface InstitutionSettings {
@@ -101,6 +129,7 @@ export interface InstitutionSettings {
   bannerUrl?: string;
   contact: InstitutionContact;
   socialLinks: InstitutionSocialLinks;
+  headerConfig?: HeaderConfig;
   theme: ThemeConfig;
   aboutBangla?: string;
   aboutEnglish?: string;

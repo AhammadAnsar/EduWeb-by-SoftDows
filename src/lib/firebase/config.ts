@@ -6,15 +6,16 @@
 import { initializeApp, getApps, getApp, type FirebaseApp } from 'firebase/app';
 import { getFirestore, type Firestore, doc, getDocFromServer } from 'firebase/firestore';
 import { getAuth, type Auth } from 'firebase/auth';
+import appletConfig from '@/firebase-applet-config.json';
 
-// Standard Firebase config read from client-side environment variables or default tenant configuration
+// Standard Firebase config read from client-side environment variables or provisioned applet configuration
 const firebaseConfig = {
-  apiKey: import.meta.env.VITE_FIREBASE_API_KEY || 'demo-api-key',
-  authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN || 'demo-eduweb.firebaseapp.com',
-  projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID || 'demo-eduweb',
-  storageBucket: import.meta.env.VITE_FIREBASE_STORAGE_BUCKET || 'demo-eduweb.appspot.com',
-  messagingSenderId: import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID || '1234567890',
-  appId: import.meta.env.VITE_FIREBASE_APP_ID || '1:1234567890:web:abcdef123456',
+  apiKey: import.meta.env.VITE_FIREBASE_API_KEY || appletConfig.apiKey,
+  authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN || appletConfig.authDomain,
+  projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID || appletConfig.projectId,
+  storageBucket: import.meta.env.VITE_FIREBASE_STORAGE_BUCKET || appletConfig.storageBucket,
+  messagingSenderId: import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID || appletConfig.messagingSenderId,
+  appId: import.meta.env.VITE_FIREBASE_APP_ID || appletConfig.appId,
 };
 
 // Singleton instance handlers
@@ -36,8 +37,8 @@ export function getFirebaseApp(): FirebaseApp {
 export function getDb(): Firestore {
   if (!dbInstance) {
     const app = getFirebaseApp();
-    const dbId = import.meta.env.VITE_FIREBASE_DATABASE_ID;
-    dbInstance = dbId ? getFirestore(app, dbId) : getFirestore(app);
+    const dbId = import.meta.env.VITE_FIREBASE_DATABASE_ID || appletConfig.firestoreDatabaseId;
+    dbInstance = (dbId && dbId !== '(default)') ? getFirestore(app, dbId) : getFirestore(app);
   }
   return dbInstance;
 }

@@ -9,6 +9,7 @@ import { useLanguage } from '@/src/context/LanguageContext';
 import { useAuth } from '@/src/context/AuthContext';
 import {
   LayoutDashboard,
+  Layout,
   Globe,
   FileText,
   Menu as MenuIcon,
@@ -53,23 +54,52 @@ export const AdminSidebar: React.FC<AdminSidebarProps> = ({ mobileOpen, onCloseM
       groupTitle: language === 'bn' ? 'মূল নিয়ন্ত্রণ' : 'Main Control',
       items: [
         { label: language === 'bn' ? 'ড্যাশবোর্ড' : 'Dashboard', path: '/admin/', icon: LayoutDashboard, permission: 'institution.read' },
+        { label: language === 'bn' ? 'এসইও সেটিংস্' : 'SEO & Metadata', path: '/admin/seo', icon: Search, permission: 'settings.update' },
+      ],
+    },
+    {
+      groupTitle: language === 'bn' ? 'প্রতিষ্ঠান পরিচালনা' : 'Institution Management',
+      items: [
+        { label: language === 'bn' ? 'প্রতিষ্ঠান পরিচিতি' : 'Institution Info', path: '/admin/institution/', icon: School, permission: 'institution.read' },
+        { label: language === 'bn' ? 'প্রধানের বাণী' : 'Headmaster Message', path: '/admin/institution/head-message', icon: UserCheck, permission: 'institution.read' },
+        { label: language === 'bn' ? 'শিক্ষকবৃন্দ' : 'Teachers Directory', path: '/admin/institution/teachers', icon: Users, permission: 'teacher.create' },
+        { label: language === 'bn' ? 'কর্মচারী ব্যবস্থাপনা' : 'Staff Members', path: '/admin/institution/staff', icon: Briefcase, permission: 'teacher.create' },
+        { label: language === 'bn' ? 'কমিটি ও পরিচালনা' : 'Managing Committee', path: '/admin/institution/committee', icon: Users, permission: 'institution.read' },
+        { label: language === 'bn' ? 'একাডেমিক তথ্য' : 'Academic Info', path: '/admin/institution/academic', icon: BookOpen, permission: 'institution.read' },
+        { label: language === 'bn' ? 'পরিসংখ্যান ও ডাটা' : 'Statistics & Data', path: '/admin/institution/statistics', icon: PieChart, permission: 'institution.read' },
+      ],
+    },
+    {
+      groupTitle: language === 'bn' ? 'কনটেন্ট ও নোটিশ' : 'Content & Media',
+      items: [
+        { label: language === 'bn' ? 'নোটিশ ব্যবস্থাপনা' : 'Notice Board', path: '/admin/content/notices', icon: Bell, permission: 'notice.create' },
+        { label: language === 'bn' ? 'ইভেন্ট ও ক্যালেন্ডার' : 'Events & Calendar', path: '/admin/content/events', icon: Calendar, permission: 'event.create' },
+        { label: language === 'bn' ? 'গ্যালারি (ফটো/ভিডিও)' : 'Media Gallery', path: '/admin/content/gallery', icon: Image, permission: 'gallery.create' },
+        { label: language === 'bn' ? 'ডাউনলোড ও ফরম' : 'Downloads & Forms', path: '/admin/content/downloads', icon: Download, permission: 'download.create' },
+        { label: language === 'bn' ? 'গুরুত্বপূর্ণ লিংক' : 'Important Links', path: '/admin/content/links', icon: Link, permission: 'settings.update' },
+        { label: language === 'bn' ? 'মিডিয়া লাইব্রেরি' : 'Media Library', path: '/admin/media', icon: HardDrive, permission: 'settings.update' },
       ],
     },
     {
       groupTitle: language === 'bn' ? 'ওয়েবসাইট পরিচালনা' : 'Website Management',
       items: [
-        { label: language === 'bn' ? 'প্রতিষ্ঠান পরিচিতি' : 'Institution Info', path: '/admin/institution/', icon: School, permission: 'institution.read' },
         { label: language === 'bn' ? 'হোমপেজ লেআউট' : 'Homepage Layout', path: '/admin/homepage/', icon: Globe, permission: 'institution.read' },
         { label: language === 'bn' ? 'ডাইনামিক পাতাসমূহ' : 'Pages Manager', path: '/admin/pages/', icon: FileText, permission: 'page.create' },
         { label: language === 'bn' ? 'মেনু ও নেভিগেশন' : 'Menus & Navigation', path: '/admin/navigation/', icon: MenuIcon, permission: 'settings.update' },
-        { label: language === 'bn' ? 'থিম ও কালার' : 'Theme Styler', path: '/admin/website/theme', icon: Palette, permission: 'theme.update' },
-        { label: language === 'bn' ? 'এসইও সেটিংস' : 'SEO & Metadata', path: '/admin/website/seo', icon: Search, permission: 'settings.update' },
       ],
     },
     {
-      groupTitle: language === 'bn' ? 'সিস্টেম সেটিংস' : 'System & Settings',
+      groupTitle: language === 'bn' ? 'ওয়েবসাইট সেটিংস' : 'Website Settings',
       items: [
-        { label: language === 'bn' ? 'ওয়েবসাইট সেটিংস' : 'General Settings', path: '/admin/settings/', icon: Settings, permission: 'settings.update' },
+        { label: language === 'bn' ? 'সাধারণ সেটিংস' : 'General Settings', path: '/admin/settings/general', icon: Settings, permission: 'settings.update' },
+        { label: language === 'bn' ? 'হেডার সেটিংস' : 'Header Settings', path: '/admin/settings/header', icon: Layout, permission: 'settings.update' },
+        { label: language === 'bn' ? 'ফুটার সেটিংস' : 'Footer Settings', path: '/admin/settings/footer', icon: Layout, permission: 'settings.update' },
+        { label: language === 'bn' ? 'থিম, কালার ও ফন্ট' : 'Theme, Colors & Fonts', path: '/admin/settings/theme', icon: Palette, permission: 'theme.update' },
+      ],
+    },
+    {
+      groupTitle: language === 'bn' ? 'সিস্টেম ও ব্যবহারকারী' : 'System & Users',
+      items: [
         { label: language === 'bn' ? 'ব্যবহারকারী ও রোল' : 'Users & Roles', path: '/admin/users', icon: ShieldAlert, permission: 'users.manage' },
         { label: language === 'bn' ? 'অডিট লগ' : 'Audit Logs', path: '/admin/system/audit-logs', icon: History, permission: 'audit.read' },
       ],

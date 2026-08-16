@@ -137,8 +137,12 @@ export const AuditLogsPage: React.FC = () => {
                     </span>
                   </td>
                   <td className="py-3 px-4 font-bold text-slate-700">{log.entity}</td>
-                  <td className="py-3 px-4 text-slate-500 font-mono text-[11px]">
-                    {JSON.stringify(log.details)}
+                  <td className="py-3 px-4 text-slate-500 text-[11px]">
+                    {typeof log.details === 'string' 
+                      ? log.details 
+                      : (log.details && Object.keys(log.details).length > 0)
+                        ? Object.entries(log.details).map(([k, v]) => `${k}: ${v}`).join(', ')
+                        : 'Action recorded'}
                   </td>
                 </tr>
               ))}

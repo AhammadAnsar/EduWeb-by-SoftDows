@@ -42,46 +42,31 @@ import {
 } from 'lucide-react';
 
 export const HomePage: React.FC = () => {
-  const { institution } = useInstitution();
+  const { institution, homepageLayout } = useInstitution();
   const { language, t, localize } = useLanguage();
 
-  const [layout, setLayout] = useState<HomepageLayout>(DEFAULT_HOMEPAGE_LAYOUT);
-  const [sections, setSections] = useState<HomepageSectionConfig[]>([]);
   const [links, setLinks] = useState<ImportantLink[]>([]);
-  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     let isMounted = true;
-    Promise.all([
-      InstitutionService.getHomepageLayout(),
-      InstitutionService.getImportantLinks(),
-    ])
-      .then(([fetchedLayout, fetchedLinks]) => {
+    InstitutionService.getImportantLinks()
+      .then((fetchedLinks) => {
         if (isMounted) {
-          setLayout(fetchedLayout);
-          const enabledSections = [...(fetchedLayout.sections || [])]
-            .filter((s) => s.isEnabled)
-            .sort((a, b) => a.displayOrder - b.displayOrder);
-          setSections(enabledSections);
           setLinks(fetchedLinks || []);
-          setLoading(false);
         }
       })
       .catch((err) => {
-        console.warn('Failed to load homepage sections, using defaults:', err);
-        if (isMounted) {
-          const defaultEnabled = [...DEFAULT_HOMEPAGE_LAYOUT.sections]
-            .filter((s) => s.isEnabled)
-            .sort((a, b) => a.displayOrder - b.displayOrder);
-          setSections(defaultEnabled);
-          setLoading(false);
-        }
+        console.warn('Failed to load important links:', err);
       });
 
     return () => {
       isMounted = false;
     };
   }, []);
+
+  const sections = [...(homepageLayout.sections || [])]
+    .filter((s) => s.isEnabled)
+    .sort((a, b) => a.displayOrder - b.displayOrder);
 
   const instName = localize(institution.nameBangla, institution.nameEnglish);
   const instAddress = localize(institution.contact?.addressBangla, institution.contact?.addressEnglish);
@@ -668,15 +653,6 @@ export const HomePage: React.FC = () => {
         return null;
     }
   };
-
-  if (loading) {
-    return (
-      <div className="min-h-[50vh] flex flex-col items-center justify-center p-8 space-y-3">
-        <div className="w-10 h-10 border-3 border-emerald-600 border-t-transparent rounded-full animate-spin" />
-        <p className="text-xs text-slate-500 font-semibold">{language === 'bn' ? 'হোমপেজ লোড হচ্ছে...' : 'Loading Homepage...'}</p>
-      </div>
-    );
-  }
 
   return (
     <div className="space-y-6 sm:space-y-8 pb-16">

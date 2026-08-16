@@ -7,7 +7,8 @@ import React, { useState } from 'react';
 import { useInstitution } from '@/src/context/InstitutionContext';
 import { useLanguage } from '@/src/context/LanguageContext';
 import { useAuth } from '@/src/context/AuthContext';
-import { Settings, Save, CheckCircle, AlertCircle } from 'lucide-react';
+import { Settings, Save, CheckCircle, AlertCircle, Layout, Palette, Search } from 'lucide-react';
+import { RouterLink } from '@/src/lib/router/Router';
 
 export const GeneralSettingsPage: React.FC = () => {
   const { institution, updateSettings } = useInstitution();
@@ -85,6 +86,38 @@ export const GeneralSettingsPage: React.FC = () => {
             <span>{isSaving ? 'সংরক্ষণ হচ্ছে...' : savedSuccess ? 'সংরক্ষিত!' : t('save')}</span>
           </button>
         )}
+      </div>
+
+      {/* Website Settings Sub-Modules Navigation */}
+      <div className="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar text-xs font-semibold">
+        <RouterLink
+          to="/admin/settings/general"
+          className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-900 text-white shadow-xs"
+        >
+          <Settings className="w-3.5 h-3.5" />
+          <span>{language === 'bn' ? 'সাধারণ সেটিংস' : 'General Settings'}</span>
+        </RouterLink>
+        <RouterLink
+          to="/admin/settings/header"
+          className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 transition-colors"
+        >
+          <Layout className="w-3.5 h-3.5 text-emerald-600" />
+          <span>{language === 'bn' ? 'হেডার সেটিংস' : 'Header Settings'}</span>
+        </RouterLink>
+        <RouterLink
+          to="/admin/settings/footer"
+          className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 transition-colors"
+        >
+          <Layout className="w-3.5 h-3.5 text-sky-600" />
+          <span>{language === 'bn' ? 'ফুটার সেটিংস' : 'Footer Settings'}</span>
+        </RouterLink>
+        <RouterLink
+          to="/admin/settings/theme"
+          className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 transition-colors"
+        >
+          <Palette className="w-3.5 h-3.5 text-purple-600" />
+          <span>{language === 'bn' ? 'থিম, কালার ও ফন্ট' : 'Theme & Fonts'}</span>
+        </RouterLink>
       </div>
 
       {savedSuccess && (

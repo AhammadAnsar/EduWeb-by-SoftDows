@@ -53,9 +53,12 @@ import { DynamicPagesManagerPage } from '@/src/pages/admin/DynamicPagesManagerPa
 import { MenuNavigationPage } from '@/src/pages/admin/MenuNavigationPage';
 import { MediaLibraryPage } from '@/src/pages/admin/MediaLibraryPage';
 import { GeneralSettingsPage } from '@/src/pages/admin/GeneralSettingsPage';
+import { HeaderSettingsPage } from '@/src/pages/admin/HeaderSettingsPage';
+import { FooterSettingsPage } from '@/src/pages/admin/FooterSettingsPage';
 import { SeoSettingsPage } from '@/src/pages/admin/SeoSettingsPage';
 import { UserRoleManagementPage } from '@/src/pages/admin/UserRoleManagementPage';
 import { AuditLogsPage } from '@/src/pages/admin/AuditLogsPage';
+import { ThemeModeProvider } from '@/src/context/ThemeModeContext';
 
 const AppContent: React.FC = () => {
   const { currentPath, navigate } = useRouter();
@@ -65,11 +68,13 @@ const AppContent: React.FC = () => {
   // Admin Routes Checking
   const isAdminRoute = currentPath.startsWith('/admin');
 
-  if (authLoading || instLoading) {
+  // Only block the entire screen if it's an admin route and auth is still resolving.
+  // Public routes will use cached institution data instantly and resolve auth in the background.
+  if (isAdminRoute && (authLoading || instLoading)) {
     return (
       <div className="min-h-screen bg-slate-900 flex flex-col items-center justify-center text-white p-6 space-y-4">
         <div className="w-12 h-12 border-4 border-emerald-500 border-t-transparent rounded-full animate-spin" />
-        <p className="text-sm font-semibold text-slate-300 font-mono">SoftDows EduWeb Loading...</p>
+        <p className="text-sm font-semibold text-slate-300 font-mono">Verifying Access...</p>
       </div>
     );
   }
@@ -122,7 +127,7 @@ const AppContent: React.FC = () => {
       AdminView = <DownloadManagementPage />;
     } else if (adminPath === '/admin/content/links' || adminPath === '/admin/content/important-links') {
       AdminView = <ImportantLinksPage />;
-    } else if (adminPath === '/admin/website/theme') {
+    } else if (adminPath === '/admin/settings/theme' || adminPath === '/admin/website/theme' || adminPath === '/admin/theme') {
       AdminView = <ThemeStylerPage />;
     } else if (adminPath === '/admin/homepage' || adminPath === '/admin/website/homepage') {
       AdminView = <HomepageLayoutPage />;
@@ -134,7 +139,11 @@ const AppContent: React.FC = () => {
       AdminView = <MediaLibraryPage />;
     } else if (adminPath === '/admin/settings' || adminPath === '/admin/settings/general') {
       AdminView = <GeneralSettingsPage />;
-    } else if (adminPath === '/admin/settings/seo' || adminPath === '/admin/website/seo') {
+    } else if (adminPath === '/admin/settings/header' || adminPath === '/admin/website/header') {
+      AdminView = <HeaderSettingsPage />;
+    } else if (adminPath === '/admin/settings/footer' || adminPath === '/admin/website/footer') {
+      AdminView = <FooterSettingsPage />;
+    } else if (adminPath === '/admin/seo' || adminPath === '/admin/settings/seo' || adminPath === '/admin/website/seo') {
       AdminView = <SeoSettingsPage />;
     } else if (adminPath === '/admin/users' || adminPath === '/admin/users/roles') {
       AdminView = <UserRoleManagementPage />;
@@ -212,15 +221,17 @@ const AppContent: React.FC = () => {
 export default function App() {
   return (
     <ErrorBoundary>
-      <LanguageProvider>
-        <InstitutionProvider>
-          <AuthProvider>
-            <RouterProvider>
-              <AppContent />
-            </RouterProvider>
-          </AuthProvider>
-        </InstitutionProvider>
-      </LanguageProvider>
+      <ThemeModeProvider>
+        <LanguageProvider>
+          <InstitutionProvider>
+            <AuthProvider>
+              <RouterProvider>
+                <AppContent />
+              </RouterProvider>
+            </AuthProvider>
+          </InstitutionProvider>
+        </LanguageProvider>
+      </ThemeModeProvider>
     </ErrorBoundary>
   );
 }
