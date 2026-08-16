@@ -49,7 +49,7 @@ import { DownloadManagementPage } from '@/src/pages/admin/DownloadManagementPage
 import { ImportantLinksPage } from '@/src/pages/admin/ImportantLinksPage';
 import { ThemeStylerPage } from '@/src/pages/admin/ThemeStylerPage';
 import { HomepageLayoutPage } from '@/src/pages/admin/HomepageLayoutPage';
-import { SliderManagementPage } from '@/src/pages/admin/SliderManagementPage';
+import { AdminSliderManagementPage } from '@/src/pages/admin/AdminSliderManagementPage';
 import { DynamicPagesManagerPage } from '@/src/pages/admin/DynamicPagesManagerPage';
 import { MenuNavigationPage } from '@/src/pages/admin/MenuNavigationPage';
 import { MediaLibraryPage } from '@/src/pages/admin/MediaLibraryPage';
@@ -139,7 +139,7 @@ const AppContent: React.FC = () => {
     } else if (adminPath === '/admin/settings/theme' || adminPath === '/admin/website/theme' || adminPath === '/admin/theme') {
       AdminView = <ThemeStylerPage />;
     } else if (adminPath === '/admin/homepage/slider') {
-      AdminView = <SliderManagementPage />;
+      AdminView = <AdminSliderManagementPage />;
     } else if (adminPath === '/admin/homepage' || adminPath === '/admin/website/homepage') {
       AdminView = <HomepageLayoutPage />;
     } else if (adminPath === '/admin/pages' || adminPath === '/admin/website/pages') {
