@@ -3,7 +3,7 @@
  * Multi-Tenancy School/College Dynamic CMS & Education Website Platform
  */
 
-import React from 'react';
+import React, { Suspense } from 'react';
 import { LanguageProvider } from '@/src/context/LanguageContext';
 import { InstitutionProvider, useInstitution } from '@/src/context/InstitutionContext';
 import { AuthProvider, useAuth } from '@/src/context/AuthContext';
@@ -16,49 +16,49 @@ import { Breadcrumbs } from '@/src/components/public/Breadcrumbs';
 import { Footer } from '@/src/components/public/Footer';
 
 // Public Pages
-import { HomePage } from '@/src/pages/public/HomePage';
-import { AboutPage } from '@/src/pages/public/AboutPage';
-import { AcademicPage } from '@/src/pages/public/AcademicPage';
-import { AdministrationPage } from '@/src/pages/public/AdministrationPage';
-import { NoticesPage } from '@/src/pages/public/NoticesPage';
-import { DownloadsPage } from '@/src/pages/public/DownloadsPage';
-import { GalleryPage } from '@/src/pages/public/GalleryPage';
-import { ResultsPage } from '@/src/pages/public/ResultsPage';
-import { ContactPage } from '@/src/pages/public/ContactPage';
-import { SearchPage } from '@/src/pages/public/SearchPage';
-import { SitemapPage } from '@/src/pages/public/SitemapPage';
-import { RobotsTxtPage } from '@/src/pages/public/RobotsTxtPage';
-import { PageRenderer } from '@/src/components/public/PageRenderer';
-import { NotFoundPage } from '@/src/pages/public/NotFoundPage';
+const HomePage = React.lazy(() => import('@/src/pages/public/HomePage').then(m => ({ default: m.HomePage })));
+const AboutPage = React.lazy(() => import('@/src/pages/public/AboutPage').then(m => ({ default: m.AboutPage })));
+const AcademicPage = React.lazy(() => import('@/src/pages/public/AcademicPage').then(m => ({ default: m.AcademicPage })));
+const AdministrationPage = React.lazy(() => import('@/src/pages/public/AdministrationPage').then(m => ({ default: m.AdministrationPage })));
+const NoticesPage = React.lazy(() => import('@/src/pages/public/NoticesPage').then(m => ({ default: m.NoticesPage })));
+const DownloadsPage = React.lazy(() => import('@/src/pages/public/DownloadsPage').then(m => ({ default: m.DownloadsPage })));
+const GalleryPage = React.lazy(() => import('@/src/pages/public/GalleryPage').then(m => ({ default: m.GalleryPage })));
+const ResultsPage = React.lazy(() => import('@/src/pages/public/ResultsPage').then(m => ({ default: m.ResultsPage })));
+const ContactPage = React.lazy(() => import('@/src/pages/public/ContactPage').then(m => ({ default: m.ContactPage })));
+const SearchPage = React.lazy(() => import('@/src/pages/public/SearchPage').then(m => ({ default: m.SearchPage })));
+const SitemapPage = React.lazy(() => import('@/src/pages/public/SitemapPage').then(m => ({ default: m.SitemapPage })));
+const RobotsTxtPage = React.lazy(() => import('@/src/pages/public/RobotsTxtPage').then(m => ({ default: m.RobotsTxtPage })));
+const PageRenderer = React.lazy(() => import('@/src/components/public/PageRenderer').then(m => ({ default: m.PageRenderer })));
+const NotFoundPage = React.lazy(() => import('@/src/pages/public/NotFoundPage').then(m => ({ default: m.NotFoundPage })));
 
 // Admin Layout & Pages
-import { AdminLayout } from '@/src/components/admin/AdminLayout';
-import { AdminLoginPage } from '@/src/pages/admin/AdminLoginPage';
-import { AdminDashboardPage } from '@/src/pages/admin/AdminDashboardPage';
-import { InstitutionInfoPage } from '@/src/pages/admin/InstitutionInfoPage';
-import { HeadMessagePage } from '@/src/pages/admin/HeadMessagePage';
-import { TeacherManagementPage } from '@/src/pages/admin/TeacherManagementPage';
-import { StaffManagementPage } from '@/src/pages/admin/StaffManagementPage';
-import { CommitteeManagementPage } from '@/src/pages/admin/CommitteeManagementPage';
-import { AcademicManagementPage } from '@/src/pages/admin/AcademicManagementPage';
-import { StatisticsManagementPage } from '@/src/pages/admin/StatisticsManagementPage';
-import { NoticeManagementPage } from '@/src/pages/admin/NoticeManagementPage';
-import { EventManagementPage } from '@/src/pages/admin/EventManagementPage';
-import { GalleryManagementPage } from '@/src/pages/admin/GalleryManagementPage';
-import { DownloadManagementPage } from '@/src/pages/admin/DownloadManagementPage';
-import { ImportantLinksPage } from '@/src/pages/admin/ImportantLinksPage';
-import { ThemeStylerPage } from '@/src/pages/admin/ThemeStylerPage';
-import { HomepageLayoutPage } from '@/src/pages/admin/HomepageLayoutPage';
-import { AdminSliderManagementPage } from '@/src/pages/admin/AdminSliderManagementPage';
-import { DynamicPagesManagerPage } from '@/src/pages/admin/DynamicPagesManagerPage';
-import { MenuNavigationPage } from '@/src/pages/admin/MenuNavigationPage';
-import { MediaLibraryPage } from '@/src/pages/admin/MediaLibraryPage';
-import { GeneralSettingsPage } from '@/src/pages/admin/GeneralSettingsPage';
-import { HeaderSettingsPage } from '@/src/pages/admin/HeaderSettingsPage';
-import { FooterSettingsPage } from '@/src/pages/admin/FooterSettingsPage';
-import { SeoSettingsPage } from '@/src/pages/admin/SeoSettingsPage';
-import { UserRoleManagementPage } from '@/src/pages/admin/UserRoleManagementPage';
-import { AuditLogsPage } from '@/src/pages/admin/AuditLogsPage';
+const AdminLayout = React.lazy(() => import('@/src/components/admin/AdminLayout').then(m => ({ default: m.AdminLayout })));
+const AdminLoginPage = React.lazy(() => import('@/src/pages/admin/AdminLoginPage').then(m => ({ default: m.AdminLoginPage })));
+const AdminDashboardPage = React.lazy(() => import('@/src/pages/admin/AdminDashboardPage').then(m => ({ default: m.AdminDashboardPage })));
+const InstitutionInfoPage = React.lazy(() => import('@/src/pages/admin/InstitutionInfoPage').then(m => ({ default: m.InstitutionInfoPage })));
+const HeadMessagePage = React.lazy(() => import('@/src/pages/admin/HeadMessagePage').then(m => ({ default: m.HeadMessagePage })));
+const TeacherManagementPage = React.lazy(() => import('@/src/pages/admin/TeacherManagementPage').then(m => ({ default: m.TeacherManagementPage })));
+const StaffManagementPage = React.lazy(() => import('@/src/pages/admin/StaffManagementPage').then(m => ({ default: m.StaffManagementPage })));
+const CommitteeManagementPage = React.lazy(() => import('@/src/pages/admin/CommitteeManagementPage').then(m => ({ default: m.CommitteeManagementPage })));
+const AcademicManagementPage = React.lazy(() => import('@/src/pages/admin/AcademicManagementPage').then(m => ({ default: m.AcademicManagementPage })));
+const StatisticsManagementPage = React.lazy(() => import('@/src/pages/admin/StatisticsManagementPage').then(m => ({ default: m.StatisticsManagementPage })));
+const NoticeManagementPage = React.lazy(() => import('@/src/pages/admin/NoticeManagementPage').then(m => ({ default: m.NoticeManagementPage })));
+const EventManagementPage = React.lazy(() => import('@/src/pages/admin/EventManagementPage').then(m => ({ default: m.EventManagementPage })));
+const GalleryManagementPage = React.lazy(() => import('@/src/pages/admin/GalleryManagementPage').then(m => ({ default: m.GalleryManagementPage })));
+const DownloadManagementPage = React.lazy(() => import('@/src/pages/admin/DownloadManagementPage').then(m => ({ default: m.DownloadManagementPage })));
+const ImportantLinksPage = React.lazy(() => import('@/src/pages/admin/ImportantLinksPage').then(m => ({ default: m.ImportantLinksPage })));
+const ThemeStylerPage = React.lazy(() => import('@/src/pages/admin/ThemeStylerPage').then(m => ({ default: m.ThemeStylerPage })));
+const HomepageLayoutPage = React.lazy(() => import('@/src/pages/admin/HomepageLayoutPage').then(m => ({ default: m.HomepageLayoutPage })));
+const AdminSliderManagementPage = React.lazy(() => import('@/src/pages/admin/AdminSliderManagementPage').then(m => ({ default: m.AdminSliderManagementPage })));
+const DynamicPagesManagerPage = React.lazy(() => import('@/src/pages/admin/DynamicPagesManagerPage').then(m => ({ default: m.DynamicPagesManagerPage })));
+const MenuNavigationPage = React.lazy(() => import('@/src/pages/admin/MenuNavigationPage').then(m => ({ default: m.MenuNavigationPage })));
+const MediaLibraryPage = React.lazy(() => import('@/src/pages/admin/MediaLibraryPage').then(m => ({ default: m.MediaLibraryPage })));
+const GeneralSettingsPage = React.lazy(() => import('@/src/pages/admin/GeneralSettingsPage').then(m => ({ default: m.GeneralSettingsPage })));
+const HeaderSettingsPage = React.lazy(() => import('@/src/pages/admin/HeaderSettingsPage').then(m => ({ default: m.HeaderSettingsPage })));
+const FooterSettingsPage = React.lazy(() => import('@/src/pages/admin/FooterSettingsPage').then(m => ({ default: m.FooterSettingsPage })));
+const SeoSettingsPage = React.lazy(() => import('@/src/pages/admin/SeoSettingsPage').then(m => ({ default: m.SeoSettingsPage })));
+const UserRoleManagementPage = React.lazy(() => import('@/src/pages/admin/UserRoleManagementPage').then(m => ({ default: m.UserRoleManagementPage })));
+const AuditLogsPage = React.lazy(() => import('@/src/pages/admin/AuditLogsPage').then(m => ({ default: m.AuditLogsPage })));
 import { ThemeModeProvider } from '@/src/context/ThemeModeContext';
 
 const AppContent: React.FC = () => {
@@ -162,7 +162,7 @@ const AppContent: React.FC = () => {
       AdminView = <AuditLogsPage />;
     }
 
-    return <AdminLayout>{AdminView}</AdminLayout>;
+    return <AdminLayout><Suspense fallback={<div className="flex justify-center p-10"><div className="w-8 h-8 border-4 border-emerald-500 border-t-transparent rounded-full animate-spin" /></div>}>{AdminView}</Suspense></AdminLayout>;
   }
 
   // Public Routes Dispatcher
@@ -223,7 +223,7 @@ const AppContent: React.FC = () => {
     <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900 selection:bg-emerald-600 selection:text-white">
       <Header />
       <Breadcrumbs />
-      <main className="flex-1">{PublicView}</main>
+      <main className="flex-1"><Suspense fallback={<div className="flex justify-center p-20"><div className="w-10 h-10 border-4 border-emerald-500 border-t-transparent rounded-full animate-spin" /></div>}>{PublicView}</Suspense></main>
       <Footer />
     </div>
   );
