@@ -47,7 +47,7 @@ export const InstitutionProvider: React.FC<{ children: ReactNode }> = ({ childre
     return DEFAULT_HOMEPAGE_LAYOUT;
   });
 
-  const [isLoading, setIsLoading] = useState<boolean>(true);
+  const [isLoading, setIsLoading] = useState<boolean>(false);
 
   const applyThemeVariables = useCallback((settings: InstitutionSettings) => {
     const root = document.documentElement;
@@ -60,7 +60,7 @@ export const InstitutionProvider: React.FC<{ children: ReactNode }> = ({ childre
 
   const refreshInstitutionData = useCallback(async () => {
     try {
-      setIsLoading(true);
+      // Silent background sync
       const [fetchedSettings, fetchedMenus, fetchedLayout] = await Promise.all([
         InstitutionService.getSettings(),
         InstitutionService.getMenus(),
