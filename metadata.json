@@ -1,6 +1,6 @@
 {
-  "name": "SoftDows EduWeb",
-  "description": "Complete Education Website Management & Dynamic CMS Platform for Schools and Colleges",
+  "name": "Chowkuri High School & CMS Builder",
+  "description": "BANBEIS জরিপ ও শিক্ষা মন্ত্রণালয় নির্দেশিকা অনুমোদিত চৌকুড়ী উচ্চ বিদ্যালয় প্রাতিষ্ঠানিক ওয়েব প্ল্যাটফর্ম ও ডায়নামিক সিএমএস বিল্ডার।",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

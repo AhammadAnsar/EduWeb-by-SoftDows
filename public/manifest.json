@@ -1,0 +1,31 @@
+{
+  "name": "EduSite Studio",
+  "short_name": "EduSite Studio",
+  "description": "Offline-First Educational Website Builder, CMS & Static Multi-Page Generator Desktop Software",
+  "start_url": "/studio",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#022c22",
+  "theme_color": "#004D38",
+  "orientation": "any",
+  "categories": ["education", "developer tools", "productivity"],
+  "icons": [
+    {
+      "src": "/edusite-studio-icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/assets/aistudio/EduSite_Icon_6a20a1df.png",
+      "sizes": "1254x1254",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/edusite-studio-icon.ico",
+      "sizes": "256x256 128x128 64x64 48x48 32x32 16x16",
+      "type": "image/x-icon"
+    }
+  ]
+}

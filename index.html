@@ -2,54 +2,85 @@
 <html lang="bn">
   <head>
     <meta charset="UTF-8" />
+    <script>
+      (function() {
+        try {
+          var _origFetch = window.fetch;
+          if (_origFetch) {
+            var _activeFetch = _origFetch.bind(window);
+            var descriptor = {
+              get: function() {
+                return _activeFetch;
+              },
+              set: function(newFetch) {
+                _activeFetch = newFetch;
+              },
+              configurable: true,
+              enumerable: true
+            };
+            try { Object.defineProperty(window, 'fetch', descriptor); } catch (e) {}
+            try { Object.defineProperty(Window.prototype, 'fetch', descriptor); } catch (e) {}
+          }
+          if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.getRegistrations().then(function(regs) {
+              for (var i = 0; i < regs.length; i++) {
+                regs[i].unregister();
+              }
+            }).catch(function() {});
+          }
+          if ('caches' in window) {
+            caches.keys().then(function(keys) {
+              for (var j = 0; j < keys.length; j++) {
+                caches.delete(keys[j]);
+              }
+            }).catch(function() {});
+          }
+        } catch (err) {}
+      })();
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#047857" />
-    <title>EduWeb Portal | Loading...</title>
-    <meta name="description" content="Education Web Portal - Modern digital education management system." />
-    <meta name="keywords" content="School, College, Education, Bangladesh, Admission, Results" />
-    <!-- Preload fonts to improve performance & prevent FOIT/FOUT -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <style>
-      /* Global Preloader Styles - Inlined for instant paint */
-      body { margin: 0; padding: 0; background-color: #f8fafc; }
-      .global-preloader {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        min-height: 100vh;
-        width: 100%;
-        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    <title>চৌকুড়ী উচ্চ বিদ্যালয় | CHOWKURI HIGH SCHOOL - নাঙ্গলকোট, কুমিল্লা</title>
+    <meta name="description" content="বাংলাদেশ শিক্ষা মন্ত্রণালয় নির্দেশিকা অনুমোদিত চৌকুড়ী উচ্চ বিদ্যালয় প্রাতিষ্ঠানিক ওয়েব প্ল্যাটফর্ম ও ডায়নামিক সিএমএস পোর্টাল। ডাকঘর: গুণবতী, নাঙ্গলকোট, কুমিল্লা।" />
+    <meta name="keywords" content="চৌকুড়ী উচ্চ বিদ্যালয়, Chowkuri High School, BANBEIS, Nangalkot, Cumilla, Gunabati, শিক্ষা প্রতিষ্ঠান ওয়েবসাইট, স্কুল ম্যানেজমেন্ট" />
+    <meta property="og:title" content="চৌকুড়ী উচ্চ বিদ্যালয় | CHOWKURI HIGH SCHOOL" />
+    <meta property="og:description" content="BANBEIS জরিপ ও শিক্ষা মন্ত্রণালয় নির্দেশিকা অনুমোদিত প্রাতিষ্ঠানিক ওয়েব প্ল্যাটফর্ম। স্থাপিত ১৯৯৩।" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="চৌকুড়ী উচ্চ বিদ্যালয়" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="চৌকুড়ী উচ্চ বিদ্যালয় | CHOWKURI HIGH SCHOOL" />
+    <meta name="twitter:description" content="নাঙ্গলকোট, কুমিল্লা। প্রাতিষ্ঠানিক ওয়েব প্ল্যাটফর্ম ও ডিজিটাল ম্যানেজমেন্ট সিস্টেম।" />
+    <meta name="theme-color" content="#005A43" />
+    <link rel="icon" type="image/png" href="/edusite-studio-icon.png" />
+    <link rel="shortcut icon" href="/edusite-studio-icon.ico" />
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="apple-touch-icon" href="/edusite-studio-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@400;500;600;700;800&family=Baloo+Da+2:wght@400;500;600;700;800&family=Galada&family=Hind+Siliguri:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Mina:wght@400;700&family=Noto+Sans+Bengali:wght@400;500;600;700;800&family=Noto+Serif+Bengali:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Tiro+Bangla:ital@0;1&display=swap" rel="stylesheet" />
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "EducationalOrganization",
+      "name": "চৌকুড়ী উচ্চ বিদ্যালয়",
+      "alternateName": "CHOWKURI HIGH SCHOOL",
+      "foundingDate": "1993-01-01",
+      "url": "https://chowkurihs.edu.bd",
+      "email": "hmchowkuri93@gmail.com",
+      "telephone": "+8801819844473",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Chowkuri, Dhalua, Ward 9",
+        "addressLocality": "Nangalkot",
+        "addressRegion": "Cumilla",
+        "postalCode": "3583",
+        "addressCountry": "BD"
       }
-      .global-spinner {
-        width: 48px;
-        height: 48px;
-        border: 4px solid #10b981;
-        border-top-color: transparent;
-        border-radius: 50%;
-        animation: spin 1s linear infinite;
-        margin-bottom: 16px;
-      }
-      .global-text {
-        font-size: 14px;
-        font-weight: 600;
-        color: #64748b;
-      }
-      @keyframes spin {
-        0% { transform: rotate(0deg); }
-        100% { transform: rotate(360deg); }
-      }
-    </style>
+    }
+    </script>
   </head>
-  <body>
-    <div id="root">
-      <!-- This HTML is visible immediately while React and JS are downloading -->
-      <div class="global-preloader">
-        <div class="global-spinner"></div>
-        <div class="global-text">Loading / লোড হচ্ছে...</div>
-      </div>
-    </div>
+  <body class="bg-white text-slate-900 antialiased font-sans selection:bg-[#005A43] selection:text-white">
+    <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
+

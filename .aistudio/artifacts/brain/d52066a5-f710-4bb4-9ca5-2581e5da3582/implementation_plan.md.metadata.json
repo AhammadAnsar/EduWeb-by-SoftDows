@@ -1,0 +1,6 @@
+{
+  "summary":  "Comprehensive implementation plan for auditing all CMS modules end-to-end, fixing every CMS-to-public synchronization gap, reorganizing CMS modules in public website sequence (primary public modules first, advanced settings last), adding per-module contextual Live Preview, enforcing Noto Serif Bengali typography, and modernizing both Studio and CMS UI in Crisp Light + Deep Institutional Emerald with Dark Mode toggle and zero AI slop.",
+  "updatedAt":  "2026-12-15T14:40:22.215136590Z",
+  "requestFeedback":  true,
+  "userFacing":  true
+}

@@ -1,0 +1,6 @@
+{
+  "summary": "Implementation plan for embedding a Recharts-powered Visitor Traffic Trends dashboard widget on the Admin CMS Overview screen with KPI summaries, 7D/30D/90D range switching, smooth area chart visualization, and a top-pages breakdown backed by realistic simulated data.",
+  "updatedAt": "2026-11-26T09:24:01.115048170Z",
+  "requestFeedback": true,
+  "userFacing": true
+}
